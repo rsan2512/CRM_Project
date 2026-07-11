@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Customer Lead CRM API",
+    "description": "REST API collection for the Customer Lead CRM Spring Boot backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lead Types",
+      "item": [
+        { "name": "Get All Lead Types", "request": { "method": "GET", "url": "{{baseUrl}}/lead-types" } },
+        { "name": "Get Lead Type By Id", "request": { "method": "GET", "url": "{{baseUrl}}/lead-types/1" } },
+        {
+          "name": "Create Lead Type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"typeName\": \"Franchise Enquiry\",\n  \"description\": \"Business franchise leads\"\n}" },
+            "url": "{{baseUrl}}/lead-types"
+          }
+        },
+        {
+          "name": "Update Lead Type",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"typeName\": \"Franchise Enquiry\",\n  \"description\": \"Updated description\"\n}" },
+            "url": "{{baseUrl}}/lead-types/1"
+          }
+        },
+        { "name": "Delete Lead Type", "request": { "method": "DELETE", "url": "{{baseUrl}}/lead-types/1" } }
+      ]
+    },
+    {
+      "name": "Customer Leads",
+      "item": [
+        { "name": "Search / List Leads", "request": { "method": "GET", "url": "{{baseUrl}}/customer-leads?page=0&size=10&sortBy=createdDate&sortDir=desc" } },
+        { "name": "Search by Status/Priority/City", "request": { "method": "GET", "url": "{{baseUrl}}/customer-leads?status=Follow Up&priority=Hot&city=Bhubaneswar" } },
+        { "name": "Global Search", "request": { "method": "GET", "url": "{{baseUrl}}/customer-leads?q=amit" } },
+        { "name": "Export All Leads", "request": { "method": "GET", "url": "{{baseUrl}}/customer-leads/export" } },
+        { "name": "Get Lead By Id", "request": { "method": "GET", "url": "{{baseUrl}}/customer-leads/1" } },
+        {
+          "name": "Create Lead",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerName\": \"Test Customer\",\n  \"mobile\": \"9876500011\",\n  \"email\": \"test@example.com\",\n  \"leadTypeId\": 1,\n  \"city\": \"Bhubaneswar\",\n  \"requirement\": \"Sample requirement\",\n  \"leadSource\": \"Website\",\n  \"status\": \"New\",\n  \"priority\": \"Warm\"\n}" },
+            "url": "{{baseUrl}}/customer-leads"
+          }
+        },
+        {
+          "name": "Update Lead",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerName\": \"Test Customer Updated\",\n  \"mobile\": \"9876500011\",\n  \"leadTypeId\": 1,\n  \"status\": \"Contacted\",\n  \"priority\": \"Hot\"\n}" },
+            "url": "{{baseUrl}}/customer-leads/1"
+          }
+        },
+        { "name": "Delete Lead", "request": { "method": "DELETE", "url": "{{baseUrl}}/customer-leads/1" } }
+      ]
+    },
+    {
+      "name": "Follow-ups",
+      "item": [
+        { "name": "Get Follow-up History for Lead", "request": { "method": "GET", "url": "{{baseUrl}}/follow-ups/lead/1" } },
+        { "name": "Get Today's Follow-ups", "request": { "method": "GET", "url": "{{baseUrl}}/follow-ups/today" } },
+        { "name": "Get Overdue Follow-ups", "request": { "method": "GET", "url": "{{baseUrl}}/follow-ups/overdue" } },
+        {
+          "name": "Add Follow-up",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerLeadId\": 1,\n  \"followupDate\": \"2026-07-11\",\n  \"remarks\": \"Called, will decide by next week\",\n  \"status\": \"Follow Up\",\n  \"nextFollowupDate\": \"2026-07-18\"\n}" },
+            "url": "{{baseUrl}}/follow-ups"
+          }
+        },
+        { "name": "Delete Follow-up", "request": { "method": "DELETE", "url": "{{baseUrl}}/follow-ups/1" } }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        { "name": "Get Notes for Lead", "request": { "method": "GET", "url": "{{baseUrl}}/notes/lead/1" } },
+        {
+          "name": "Add Note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerLeadId\": 1,\n  \"content\": \"Customer requested a callback after 5 PM.\"\n}" },
+            "url": "{{baseUrl}}/notes"
+          }
+        },
+        { "name": "Delete Note", "request": { "method": "DELETE", "url": "{{baseUrl}}/notes/1" } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Get Dashboard Stats", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/stats" } }
+      ]
+    }
+  ]
+}

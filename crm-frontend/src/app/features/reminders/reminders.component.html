@@ -1,0 +1,41 @@
+<div class="app-container">
+  <div class="page-header">
+    <h2>Reminders</h2>
+  </div>
+
+  <mat-progress-bar mode="indeterminate" *ngIf="loading"></mat-progress-bar>
+
+  <mat-card class="section">
+    <mat-card-header><mat-card-title>Today's Follow-ups ({{ todaysFollowups.length }})</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-list *ngIf="todaysFollowups.length; else noToday">
+        <mat-list-item *ngFor="let f of todaysFollowups">
+          <mat-icon matListItemIcon color="primary">event</mat-icon>
+          <div matListItemTitle (click)="openLead(f.customerLeadId)" style="cursor:pointer">{{ f.customerName }}</div>
+          <div matListItemLine>{{ f.mobile }} &middot; {{ f.status }}</div>
+          <a mat-icon-button [href]="whatsappLink(f.mobile)" target="_blank" matListItemMeta>
+            <mat-icon style="color:#25D366">chat</mat-icon>
+          </a>
+        </mat-list-item>
+      </mat-list>
+      <ng-template #noToday><p class="empty-hint">Nothing scheduled for today.</p></ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="section">
+    <mat-card-header><mat-card-title>Overdue Follow-ups ({{ overdueFollowups.length }})</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-list *ngIf="overdueFollowups.length; else noOverdue">
+        <mat-list-item *ngFor="let f of overdueFollowups">
+          <mat-icon matListItemIcon color="warn">warning</mat-icon>
+          <div matListItemTitle (click)="openLead(f.customerLeadId)" style="cursor:pointer">{{ f.customerName }}</div>
+          <div matListItemLine>{{ f.mobile }} &middot; Was due {{ f.nextFollowupDate | date:'mediumDate' }}</div>
+          <a mat-icon-button [href]="whatsappLink(f.mobile)" target="_blank" matListItemMeta>
+            <mat-icon style="color:#25D366">chat</mat-icon>
+          </a>
+        </mat-list-item>
+      </mat-list>
+      <ng-template #noOverdue><p class="empty-hint">No overdue follow-ups. Great job!</p></ng-template>
+    </mat-card-content>
+  </mat-card>
+</div>

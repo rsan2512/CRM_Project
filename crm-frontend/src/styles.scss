@@ -1,0 +1,112 @@
+/* ===== Global styles ===== */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f4f6f9;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+:root {
+  --app-bg: #f4f6f9;
+  --app-card-bg: #ffffff;
+  --app-text: #1a1a1a;
+  --app-border: #e0e0e0;
+  --app-hot: #e53935;
+  --app-warm: #fb8c00;
+  --app-cold: #1e88e5;
+  --app-na: #9e9e9e;
+}
+
+body.dark-theme {
+  --app-bg: #121212;
+  --app-card-bg: #1e1e1e;
+  --app-text: #f0f0f0;
+  --app-border: #333333;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+body.dark-theme .mat-mdc-card,
+body.dark-theme .mat-toolbar,
+body.dark-theme .mat-mdc-table,
+body.dark-theme .mat-mdc-paginator,
+body.dark-theme .mat-drawer {
+  background: var(--app-card-bg) !important;
+  color: var(--app-text) !important;
+}
+
+.app-container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-header h2 { margin: 0; font-weight: 500; }
+
+.full-width { width: 100%; }
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.filter-bar mat-form-field { min-width: 160px; }
+
+.stat-card {
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 90px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.stat-card .stat-value { font-size: 28px; font-weight: 700; }
+.stat-card .stat-label { font-size: 13px; opacity: 0.9; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.priority-hot { color: var(--app-hot); font-weight: 600; }
+.priority-warm { color: var(--app-warm); font-weight: 600; }
+.priority-cold { color: var(--app-cold); font-weight: 600; }
+.priority-not-a-customer { color: var(--app-na); font-weight: 600; }
+
+.status-chip {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  display: inline-block;
+}
+
+.whatsapp-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #25D366 !important;
+  z-index: 1000;
+}
+
+table.mat-mdc-table { width: 100%; }
+
+.spacer { flex: 1 1 auto; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #b0b0b0; border-radius: 4px; }

@@ -1,0 +1,112 @@
+<div class="app-container">
+  <div class="page-header">
+    <h2>{{ isEdit ? 'Edit Lead' : 'Add New Lead' }}</h2>
+  </div>
+
+  <mat-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Customer Name</mat-label>
+          <input matInput formControlName="customerName">
+          <mat-error *ngIf="form.get('customerName')?.hasError('required')">Customer name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Mobile</mat-label>
+          <input matInput formControlName="mobile" maxlength="10">
+          <mat-error *ngIf="form.get('mobile')?.hasError('required')">Mobile is required</mat-error>
+          <mat-error *ngIf="form.get('mobile')?.hasError('pattern')">Enter a valid 10-digit mobile number</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Alternate Number</mat-label>
+          <input matInput formControlName="alternateNumber">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email">
+          <mat-error *ngIf="form.get('email')?.hasError('email')">Enter a valid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Lead Type</mat-label>
+          <mat-select formControlName="leadTypeId">
+            <mat-option *ngFor="let lt of leadTypes" [value]="lt.id">{{ lt.typeName }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('leadTypeId')?.hasError('required')">Lead type is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>City</mat-label>
+          <input matInput formControlName="city">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Address</mat-label>
+          <input matInput formControlName="address">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Lead Source</mat-label>
+          <mat-select formControlName="leadSource">
+            <mat-option *ngFor="let s of leadSources" [value]="s">{{ s }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Assigned Executive</mat-label>
+          <input matInput formControlName="assignedExecutive">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Priority</mat-label>
+          <mat-select formControlName="priority">
+            <mat-option *ngFor="let p of priorities" [value]="p">{{ p }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Visit Date</mat-label>
+          <input matInput [matDatepicker]="visitPicker" formControlName="visitDate">
+          <mat-datepicker-toggle matSuffix [for]="visitPicker"></mat-datepicker-toggle>
+          <mat-datepicker #visitPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Next Follow-up Date</mat-label>
+          <input matInput [matDatepicker]="followupPicker" formControlName="nextFollowupDate">
+          <mat-datepicker-toggle matSuffix [for]="followupPicker"></mat-datepicker-toggle>
+          <mat-datepicker #followupPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Requirement</mat-label>
+          <textarea matInput formControlName="requirement" rows="3"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Discussion Details</mat-label>
+          <textarea matInput formControlName="discussionDetails" rows="3"></textarea>
+        </mat-form-field>
+
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : (isEdit ? 'Update Lead' : 'Create Lead') }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>

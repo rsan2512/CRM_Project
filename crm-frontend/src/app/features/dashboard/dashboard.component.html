@@ -1,0 +1,72 @@
+<div class="app-container">
+  <div class="page-header">
+    <h2>Dashboard</h2>
+  </div>
+
+  <mat-progress-bar mode="indeterminate" *ngIf="loading"></mat-progress-bar>
+
+  <div class="stats-grid" *ngIf="stats">
+    <div class="stat-card" style="background:#5c6bc0">
+      <span class="stat-label">Total Leads</span>
+      <span class="stat-value">{{ stats.totalLeads }}</span>
+    </div>
+    <div class="stat-card" style="background:#26a69a">
+      <span class="stat-label">Today's Follow-ups</span>
+      <span class="stat-value">{{ stats.todaysFollowups }}</span>
+    </div>
+    <div class="stat-card" style="background:#ef5350">
+      <span class="stat-label">Pending Follow-ups</span>
+      <span class="stat-value">{{ stats.pendingFollowups }}</span>
+    </div>
+    <div class="stat-card" style="background:#fb8c00">
+      <span class="stat-label">Hot Customers</span>
+      <span class="stat-value">{{ stats.hotCustomers }}</span>
+    </div>
+    <div class="stat-card" style="background:#43a047">
+      <span class="stat-label">Closed Won</span>
+      <span class="stat-value">{{ stats.closedWon }}</span>
+    </div>
+    <div class="stat-card" style="background:#8d6e63">
+      <span class="stat-label">Closed Lost</span>
+      <span class="stat-value">{{ stats.closedLost }}</span>
+    </div>
+    <div class="stat-card" style="background:#7e57c2">
+      <span class="stat-label">New This Month</span>
+      <span class="stat-value">{{ stats.newLeadsThisMonth }}</span>
+    </div>
+    <div class="stat-card" style="background:#c62828">
+      <span class="stat-label">Overdue Follow-ups</span>
+      <span class="stat-value">{{ stats.overdueFollowups }}</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <mat-card>
+      <mat-card-header><mat-card-title>Today's Follow-ups</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-list *ngIf="todaysFollowups.length; else noToday">
+          <mat-list-item *ngFor="let f of todaysFollowups" (click)="goToLead(f.customerLeadId)" style="cursor:pointer">
+            <mat-icon matListItemIcon>event</mat-icon>
+            <div matListItemTitle>{{ f.customerName }}</div>
+            <div matListItemLine>{{ f.mobile }} &middot; {{ f.status }}</div>
+          </mat-list-item>
+        </mat-list>
+        <ng-template #noToday><p class="empty-hint">No follow-ups scheduled for today.</p></ng-template>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Overdue Follow-ups</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-list *ngIf="overdueFollowups.length; else noOverdue">
+          <mat-list-item *ngFor="let f of overdueFollowups" (click)="goToLead(f.customerLeadId)" style="cursor:pointer">
+            <mat-icon matListItemIcon color="warn">warning</mat-icon>
+            <div matListItemTitle>{{ f.customerName }}</div>
+            <div matListItemLine>{{ f.mobile }} &middot; Due {{ f.nextFollowupDate | date:'mediumDate' }}</div>
+          </mat-list-item>
+        </mat-list>
+        <ng-template #noOverdue><p class="empty-hint">No overdue follow-ups. Great job!</p></ng-template>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

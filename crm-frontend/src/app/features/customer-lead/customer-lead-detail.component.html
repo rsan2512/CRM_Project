@@ -1,0 +1,137 @@
+<div class="app-container" *ngIf="lead">
+  <div class="page-header">
+    <div>
+      <button mat-icon-button (click)="goBack()"><mat-icon>arrow_back</mat-icon></button>
+      <span class="lead-title">{{ lead.customerName }}</span>
+      <span class="status-chip" style="background:#5c6bc0; margin-left:8px;">{{ lead.status }}</span>
+      <span [class]="priorityClass(lead.priority)" style="margin-left:8px;">&#9679; {{ lead.priority }}</span>
+    </div>
+    <div>
+      <a mat-stroked-button [href]="whatsappLink(lead.mobile)" target="_blank">
+        <mat-icon style="color:#25D366">chat</mat-icon> WhatsApp
+      </a>
+      <button mat-flat-button color="primary" (click)="editLead()"><mat-icon>edit</mat-icon> Edit</button>
+    </div>
+  </div>
+
+  <mat-tab-group>
+    <mat-tab label="Overview">
+      <div class="overview-grid">
+        <mat-card>
+          <mat-card-header><mat-card-title>Contact Details</mat-card-title></mat-card-header>
+          <mat-card-content>
+            <p><strong>Mobile:</strong> {{ lead.mobile }}</p>
+            <p><strong>Alternate:</strong> {{ lead.alternateNumber || '-' }}</p>
+            <p><strong>Email:</strong> {{ lead.email || '-' }}</p>
+            <p><strong>City:</strong> {{ lead.city || '-' }}</p>
+            <p><strong>Address:</strong> {{ lead.address || '-' }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-header><mat-card-title>Lead Details</mat-card-title></mat-card-header>
+          <mat-card-content>
+            <p><strong>Lead Type:</strong> {{ lead.leadTypeName }}</p>
+            <p><strong>Lead Source:</strong> {{ lead.leadSource || '-' }}</p>
+            <p><strong>Assigned Executive:</strong> {{ lead.assignedExecutive || '-' }}</p>
+            <p><strong>Visit Date:</strong> {{ lead.visitDate ? (lead.visitDate | date:'mediumDate') : '-' }}</p>
+            <p><strong>Next Follow-up:</strong> {{ lead.nextFollowupDate ? (lead.nextFollowupDate | date:'mediumDate') : '-' }}</p>
+            <p><strong>Created:</strong> {{ lead.createdDate | date:'medium' }}</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="span-2">
+          <mat-card-header><mat-card-title>Requirement & Discussion</mat-card-title></mat-card-header>
+          <mat-card-content>
+            <p><strong>Requirement:</strong> {{ lead.requirement || '-' }}</p>
+            <p><strong>Discussion Details:</strong> {{ lead.discussionDetails || '-' }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Follow-up History ({{ followUps.length }})">
+      <div class="tab-content">
+        <mat-card class="add-form-card">
+          <mat-card-header><mat-card-title>Add Follow-up</mat-card-title></mat-card-header>
+          <mat-card-content>
+            <form [formGroup]="followUpForm" (ngSubmit)="addFollowUp()" class="followup-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Follow-up Date</mat-label>
+                <input matInput [matDatepicker]="fuDate" formControlName="followupDate">
+                <mat-datepicker-toggle matSuffix [for]="fuDate"></mat-datepicker-toggle>
+                <mat-datepicker #fuDate></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Update Status</mat-label>
+                <mat-select formControlName="status">
+                  <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Next Follow-up Date</mat-label>
+                <input matInput [matDatepicker]="nfDate" formControlName="nextFollowupDate">
+                <mat-datepicker-toggle matSuffix [for]="nfDate"></mat-datepicker-toggle>
+                <mat-datepicker #nfDate></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="span-3">
+                <mat-label>Remarks</mat-label>
+                <textarea matInput formControlName="remarks" rows="2"></textarea>
+              </mat-form-field>
+
+              <div class="span-3" style="text-align:right;">
+                <button mat-flat-button color="primary" type="submit" [disabled]="savingFollowUp">
+                  {{ savingFollowUp ? 'Saving...' : 'Add Follow-up' }}
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card *ngFor="let f of followUps" class="history-item">
+          <div class="history-header">
+            <strong>{{ f.followupDate | date:'mediumDate' }}</strong>
+            <span class="status-chip" style="background:#5c6bc0">{{ f.status }}</span>
+          </div>
+          <p>{{ f.remarks }}</p>
+          <p *ngIf="f.nextFollowupDate" class="next-fu">Next follow-up: {{ f.nextFollowupDate | date:'mediumDate' }}</p>
+        </mat-card>
+
+        <p *ngIf="followUps.length === 0" class="empty-hint">No follow-ups recorded yet.</p>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Notes ({{ notes.length }})">
+      <div class="tab-content">
+        <mat-card class="add-form-card">
+          <form [formGroup]="noteForm" (ngSubmit)="addNote()" class="note-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Add a note</mat-label>
+              <textarea matInput formControlName="content" rows="2"></textarea>
+            </mat-form-field>
+            <button mat-flat-button color="primary" type="submit" [disabled]="savingNote">
+              {{ savingNote ? 'Saving...' : 'Add Note' }}
+            </button>
+          </form>
+        </mat-card>
+
+        <mat-card *ngFor="let n of notes" class="history-item">
+          <div class="history-header">
+            <span class="note-date">{{ n.createdDate | date:'medium' }}</span>
+            <button mat-icon-button color="warn" (click)="deleteNote(n)"><mat-icon>delete</mat-icon></button>
+          </div>
+          <p>{{ n.content }}</p>
+        </mat-card>
+
+        <p *ngIf="notes.length === 0" class="empty-hint">No notes yet.</p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+
+<div class="app-container" *ngIf="loading && !lead">
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
