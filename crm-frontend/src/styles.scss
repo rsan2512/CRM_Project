@@ -1,9 +1,50 @@
-/* ===== Global styles ===== */
+/* ===== Angular Material theming (real light + dark theme, not a CSS patch) ===== */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$app-primary: mat.define-palette(mat.$indigo-palette, 600);
+$app-accent: mat.define-palette(mat.$teal-palette, A400);
+$app-warn: mat.define-palette(mat.$red-palette);
+
+$app-typography: mat.define-typography-config(
+  $font-family: 'Roboto, "Helvetica Neue", sans-serif'
+);
+
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $app-primary,
+    accent: $app-accent,
+    warn: $app-warn,
+  ),
+  typography: $app-typography,
+  density: 0,
+));
+
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $app-primary,
+    accent: $app-accent,
+    warn: $app-warn,
+  ),
+));
+
+@include mat.all-component-themes($light-theme);
+
+/* Applying this class on <body> switches every Material component
+   (cards, tables, menus, lists, dialogs, inputs, buttons...) to dark colors
+   in one shot — this is what actually keeps text readable in dark mode. */
+.dark-theme {
+  @include mat.all-component-colors($dark-theme);
+}
+
+/* ===== App-wide base styles ===== */
 html, body { height: 100%; }
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   background: #f4f6f9;
+  color: #1a1a1a;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -11,7 +52,8 @@ body {
   --app-bg: #f4f6f9;
   --app-card-bg: #ffffff;
   --app-text: #1a1a1a;
-  --app-border: #e0e0e0;
+  --app-text-muted: #6b7280;
+  --app-border: #e5e7eb;
   --app-hot: #e53935;
   --app-warm: #fb8c00;
   --app-cold: #1e88e5;
@@ -22,32 +64,41 @@ body.dark-theme {
   --app-bg: #121212;
   --app-card-bg: #1e1e1e;
   --app-text: #f0f0f0;
+  --app-text-muted: #a0a0a0;
   --app-border: #333333;
   background: var(--app-bg);
   color: var(--app-text);
 }
 
-body.dark-theme .mat-mdc-card,
-body.dark-theme .mat-toolbar,
-body.dark-theme .mat-mdc-table,
-body.dark-theme .mat-mdc-paginator,
-body.dark-theme .mat-drawer {
-  background: var(--app-card-bg) !important;
-  color: var(--app-text) !important;
+/* Plain (non-Material) elements need to inherit the theme text color explicitly
+   since they don't go through Material's color mixins. */
+body.dark-theme .app-container,
+body.dark-theme .page-header h2,
+body.dark-theme p,
+body.dark-theme span:not(.status-chip):not(.mat-icon),
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3 {
+  color: var(--app-text);
 }
 
-.app-container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+body.dark-theme .empty-hint,
+body.dark-theme .next-fu,
+body.dark-theme .note-date {
+  color: var(--app-text-muted) !important;
+}
+
+.app-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.page-header h2 { margin: 0; font-weight: 500; }
+.page-header h2 { margin: 0; font-weight: 600; font-size: 24px; letter-spacing: -0.3px; }
+.page-header > div { display: flex; gap: 8px; }
 
 .full-width { width: 100%; }
 
@@ -56,31 +107,10 @@ body.dark-theme .mat-drawer {
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .filter-bar mat-form-field { min-width: 160px; }
-
-.stat-card {
-  border-radius: 12px;
-  padding: 16px 20px;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 90px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-.stat-card .stat-value { font-size: 28px; font-weight: 700; }
-.stat-card .stat-label { font-size: 13px; opacity: 0.9; }
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
 
 .priority-hot { color: var(--app-hot); font-weight: 600; }
 .priority-warm { color: var(--app-warm); font-weight: 600; }
@@ -88,12 +118,13 @@ body.dark-theme .mat-drawer {
 .priority-not-a-customer { color: var(--app-na); font-weight: 600; }
 
 .status-chip {
-  padding: 3px 10px;
-  border-radius: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
   color: #fff;
   display: inline-block;
+  letter-spacing: 0.2px;
 }
 
 .whatsapp-fab {
@@ -110,3 +141,4 @@ table.mat-mdc-table { width: 100%; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #b0b0b0; border-radius: 4px; }
+body.dark-theme ::-webkit-scrollbar-thumb { background: #444; }
